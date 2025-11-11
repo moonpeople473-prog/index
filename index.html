@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Card Exchange</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        input, select, button {
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gift Card Exchange</h1>
+        <p>Sell your gift cards for instant cash!</p>
+    </header>
+    <main>
+        <h2>Sell Your Gift Card</h2>
+        <form id="giftCardForm">
+            <label for="cardType">Gift Card Type</label>
+            <select id="cardType" name="cardType" required>
+                <option value="">Select Gift Card</option>
+                <option value="Amazon">Amazon</option>
+                <option value="Walmart">Walmart</option>
+                <option value="Target">Target</option>
+                <option value="Others">Others</option>
+            </select>
+            
+            <label for="cardValue">Card Value ($)</label>
+            <input type="number" id="cardValue" name="cardValue" placeholder="Enter card value" required>
+
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" name="cardNumber" placeholder="Enter your card number" required>
+            
+            <label for="contactEmail">Your Email</label>
+            <input type="email" id="contactEmail" name="contactEmail" placeholder="Enter your email" required>
+            
+            <button type="submit">Submit</button>
+    <footer>
+        <p>&copy; 2024 Gift Card Exchange. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('giftCardForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Your request has been submitted. We will contact you shortly!');
+        });
+    </script>
+</body>
+</html>
