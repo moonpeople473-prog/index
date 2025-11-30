@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Submission Received</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: #060606; color: #fff; margin: 0; padding: 28px; }
+    .card { max-width: 720px; margin: 36px auto; background: rgba(255,255,255,0.03); border-radius: 12px; padding: 18px; }
+    h1 { margin: 0 0 8px 0; font-size: 1.6rem; }
+    p { opacity: 0.85 }
+    ul { margin-top: 12px; padding-left: 18px }
+    li { margin: 6px 0 }
+    .muted { opacity: 0.6 }
+    a.button { display: inline-block; margin-top: 14px; padding: 8px 12px; background: #6a5cff; color: #000; border-radius: 8px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Thanks — we received your submission</h1>
+    <p class="muted">Below are the values sent with the GET request.</p>
+    <div id="details"></div>
+    <a class="button" href="index.html">Return</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const details = document.getElementById('details');
+    if (![...params].length) {
+      details.innerHTML = '<p class="muted">No data received.</p>';
+    } else {
+      const ul = document.createElement('ul');
+      for (const [key, value] of params.entries()) {
+        const li = document.createElement('li');
+        li.textContent = key + ': ' + value;
+        ul.appendChild(li);
+      }
+      details.appendChild(ul);
+    }
+  </script>
+</body>
+</html>
